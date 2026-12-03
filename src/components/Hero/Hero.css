@@ -246,8 +246,9 @@
   }
 }
 
-/* Celular: imagem em cima, texto embaixo */
-@media (max-width: 880px) {
+/* Celular em pé e tablets em retrato: imagem em cima, texto embaixo.
+   Celular deitado mantém o layout lado a lado. */
+@media (max-width: 880px) and (orientation: portrait), (max-width: 560px) {
   .hero {
     align-items: flex-end;
     min-height: auto;

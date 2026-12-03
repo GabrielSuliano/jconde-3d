@@ -54,3 +54,24 @@
     --header-h: 64px;
   }
 }
+
+/* Monitores grandes e ultrawide: mais largura útil e tipografia proporcional */
+@media (min-width: 1800px) {
+  :root {
+    --container: 1360px;
+  }
+
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2400px) {
+  :root {
+    --container: 1520px;
+  }
+
+  html {
+    font-size: 19px;
+  }
+}

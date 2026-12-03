@@ -138,6 +138,13 @@ ul {
   color: currentColor;
 }
 
+@media (max-width: 380px) {
+  .eyebrow {
+    letter-spacing: 0.18em;
+    gap: 0.7rem;
+  }
+}
+
 .eyebrow::before {
   content: '';
   width: 28px;

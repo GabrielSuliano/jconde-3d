@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { site } from '../../config/site.js'
 import { linkWhatsApp } from '../../utils/whatsapp.js'
 import { registrarEvento } from '../../utils/analytics.js'
@@ -5,8 +6,17 @@ import { IconeInstagram, IconeWhatsApp } from '../ui/IconesMarca.jsx'
 import './FloatingButtons.css'
 
 export default function FloatingButtons() {
+  // Aparecem depois que o visitante passa do botão principal do topo
+  const [visivel, setVisivel] = useState(false)
+  useEffect(() => {
+    const aoRolar = () => setVisivel(window.scrollY > window.innerHeight * 0.45)
+    aoRolar()
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    return () => window.removeEventListener('scroll', aoRolar)
+  }, [])
+
   return (
-    <div className="flutuantes" role="complementary" aria-label="Contato rápido">
+    <div className={`flutuantes ${visivel ? 'flutuantes--visiveis' : ''}`} role="complementary" aria-label="Contato rápido">
       <a
         className="flutuante flutuante--whatsapp"
         href={linkWhatsApp()}
