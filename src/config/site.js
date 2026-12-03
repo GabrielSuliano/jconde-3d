@@ -16,8 +16,8 @@ export const site = {
   url: '',
 
   logo: {
-    src: '/images/logo/logo_256.webp',
-    srcGrande: '/images/logo/logo_512.webp',
+    src: 'images/logo/logo_256.webp',
+    srcGrande: 'images/logo/logo_512.webp',
     alt: 'Logomarca JConde 3D',
   },
 
@@ -58,7 +58,7 @@ export const site = {
       'Peças exclusivas, protótipos funcionais e soluções sob medida para transformar suas ideias em realidade.',
     botao: 'Solicitar orçamento',
     imagem: {
-      src: '/images/hero/impressora-3d-hero.webp',
+      src: 'images/hero/impressora-3d-hero.webp',
       alt: 'Impressora 3D produzindo um vaso rosa em camadas',
       largura: 1208,
       altura: 778,
@@ -74,9 +74,9 @@ export const site = {
       'Acompanhe um pouco da rotina de produção: do fatiamento do modelo à peça finalizada na mesa da impressora.',
     // tipo: 'mp4' | 'youtube'
     tipo: 'mp4',
-    src: '/videos/jconde-3d-processo.mp4',
+    src: 'videos/jconde-3d-processo.mp4',
     youtubeId: '', // ex.: 'dQw4w9WgXcQ' quando tipo = 'youtube'
-    capa: '/videos/jconde-3d-processo-capa.webp',
+    capa: 'videos/jconde-3d-processo-capa.webp',
     proporcao: '9 / 16', // '16 / 9' para vídeos horizontais
     descricao: 'Vídeo do processo de impressão 3D da JConde 3D',
   },

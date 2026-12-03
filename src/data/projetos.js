@@ -6,7 +6,7 @@
  * - marcaTerceiros: true indica peças com logotipos ou personagens de outras marcas.
  *   Avalie com a empresa se essas peças devem ser divulgadas publicamente.
  */
-const base = '/images/projetos/'
+const base = 'images/projetos/'
 
 const projeto = (slug, dados) => ({
   slug,
