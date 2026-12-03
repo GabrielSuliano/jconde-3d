@@ -1,7 +1,7 @@
 # JConde 3D — Landing page
 
 Site institucional de página única da **JConde 3D**, especializada em impressão 3D personalizada.
-Desenvolvido pela Plantel Labs com React + Vite, preparado para hospedagem estática (Cloudflare Pages ou Vercel).
+Desenvolvido pela Plantel Labs com React + Vite, hospedado na Vercel.
 
 ## Executar localmente
 
@@ -60,17 +60,13 @@ Antes do lançamento, substitua-os por avaliações reais, com autorização dos
 Em `src/config/site.js`, preencha `analytics.measurementId` e defina `ativo: true` somente depois de publicar a política de privacidade e definir como será colhido o consentimento.
 Eventos já instrumentados: `solicitar_orcamento`, `clique_whatsapp`, `clique_instagram`, `portfolio_interacao` e `video_play`. Eles registram apenas a origem do clique e o item; nenhum dado pessoal é enviado.
 
-## Hospedagem na Cloudflare Pages
+## Hospedagem na Vercel
 
-1. Em **Workers & Pages → Create → Pages → Connect to Git**, selecione este repositório.
-2. Configure o build:
-   - Framework preset: **Vite** (ou None)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Variável de ambiente (quando houver domínio): `VITE_SITE_URL = https://seu-dominio`
-3. Cada push na branch `main` publica uma nova versão.
+O projeto está conectado à Vercel: cada push na branch `main` publica uma nova versão automaticamente.
 
-O arquivo `public/_headers` define o cache longo para imagens, vídeos e arquivos com hash.
+- Configuração: `vercel.json` (preset Vite, `npm run build`, saída `dist`, cabeçalhos de cache e segurança).
+- Domínio usado no SEO: `.env.production` → `VITE_SITE_URL`. Ao conectar um domínio próprio, atualize esse valor.
+- Atenção: o plano Hobby (gratuito) da Vercel é restrito a uso pessoal e não comercial. Para um site comercial, os termos exigem o plano Pro.
 
 ## Estrutura
 
