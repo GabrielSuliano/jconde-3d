@@ -42,7 +42,7 @@ export default function Hero() {
   const palavrasLinha1 = hero.tituloLinha1.split(' ').length
 
   return (
-    <section id="inicio" className="hero" aria-labelledby="hero-titulo">
+    <section id="inicio" className="hero" aria-labelledby="hero-titulo" data-rolagem>
       <div className="hero__midia" ref={midia}>
         {/* A foto é "impressa" camada por camada, de baixo para cima */}
         <div className="hero__impressao">

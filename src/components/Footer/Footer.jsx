@@ -14,7 +14,15 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__marca">
-          <img src={site.logo.src} alt={site.logo.alt} width="88" height="88" loading="lazy" />
+          <img
+            src={site.logo.completa}
+            srcSet={`${site.logo.completa} 280w, ${site.logo.completa2x} 560w`}
+            sizes="132px"
+            alt={site.logo.alt}
+            width="280"
+            height="280"
+            loading="lazy"
+          />
           <p>{site.descricaoRodape}</p>
         </div>
 

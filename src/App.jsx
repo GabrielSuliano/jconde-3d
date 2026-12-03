@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { site } from './config/site.js'
 import { useRevelar } from './hooks/useRevelar.js'
+import { useRolagem } from './hooks/useRolagem.js'
 import { iniciarAnalytics } from './utils/analytics.js'
 import Header from './components/Header/Header.jsx'
 import Hero from './components/Hero/Hero.jsx'
@@ -14,9 +15,11 @@ import Contato from './components/Contato/Contato.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import FloatingButtons from './components/FloatingButtons/FloatingButtons.jsx'
 import './App.css'
+import './styles/rolagem.css'
 
 export default function App() {
   useRevelar()
+  useRolagem()
   useEffect(() => iniciarAnalytics(), [])
 
   const exibirDepoimentos = site.depoimentos.exibir
@@ -35,6 +38,7 @@ export default function App() {
         <section
           className={`secao secao--clara processo ${exibirDepoimentos ? '' : 'processo--sem-depoimentos'}`}
           aria-labelledby="video-titulo"
+          data-rolagem
         >
           <div className="container processo__grid">
             <Video />

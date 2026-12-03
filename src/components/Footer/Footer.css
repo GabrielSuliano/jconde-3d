@@ -18,10 +18,14 @@
   gap: 1.25rem;
 }
 
+.footer__marca {
+  align-items: center;
+}
+
 .footer__marca img {
   flex: none;
-  width: 88px;
-  height: 88px;
+  width: 132px;
+  height: 132px;
 }
 
 .footer__marca p {

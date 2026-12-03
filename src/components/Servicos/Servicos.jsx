@@ -8,7 +8,7 @@ import './Servicos.css'
 
 export default function Servicos() {
   return (
-    <section id="servicos" className="secao secao--clara servicos" aria-labelledby="servicos-titulo">
+    <section id="servicos" className="secao secao--clara servicos" aria-labelledby="servicos-titulo" data-rolagem>
       <div className="container servicos__grid">
         <header className="servicos__cabecalho revelar">
           <p className="eyebrow">Nossos serviços</p>
@@ -23,7 +23,7 @@ export default function Servicos() {
 
         <ul className="servicos__lista">
           {servicos.map((s, i) => (
-            <li key={s.id} className="revelar revelar--escala" style={atraso(i, 110)}>
+            <li key={s.id} className="revelar revelar--escala" style={{ ...atraso(i, 110), '--i': i }}>
               <article className="servico">
                 <Icone nome={s.icone} size={40} strokeWidth={1.5} className="servico__icone desenhar" />
                 <h3>{s.titulo}</h3>

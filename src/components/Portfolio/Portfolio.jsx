@@ -52,7 +52,7 @@ export default function Portfolio() {
   }
 
   return (
-    <section id="projetos" className="secao secao--escura portfolio" aria-labelledby="portfolio-titulo">
+    <section id="projetos" className="secao secao--escura portfolio" aria-labelledby="portfolio-titulo" data-rolagem>
       <div className="container">
         <header className="portfolio__cabecalho revelar">
           <p className="eyebrow">Projetos</p>

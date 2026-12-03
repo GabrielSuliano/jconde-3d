@@ -16,8 +16,14 @@ export const site = {
   url: '',
 
   logo: {
+    // Versão original (fundo branco) — usada em compartilhamentos e dados estruturados
     src: 'images/logo/logo_256.webp',
     srcGrande: 'images/logo/logo_512.webp',
+    // Versões para fundo escuro, sem disco branco
+    marca: 'images/logo/logo-escura-marca-160.webp',
+    marca2x: 'images/logo/logo-escura-marca-320.webp',
+    completa: 'images/logo/logo-escura-280.webp',
+    completa2x: 'images/logo/logo-escura-560.webp',
     alt: 'Logomarca JConde 3D',
   },
 

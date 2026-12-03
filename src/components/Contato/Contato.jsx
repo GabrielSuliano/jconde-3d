@@ -5,8 +5,12 @@ import './Contato.css'
 export default function Contato() {
   const { cta } = site
   return (
-    <section id="contato" className="contato" aria-labelledby="contato-titulo">
+    <section id="contato" className="contato" aria-labelledby="contato-titulo" data-rolagem>
       <div className="contato__filamento" aria-hidden="true" />
+      <p className="contato__faixa" aria-hidden="true">
+        <span>Peças personalizadas · Protótipos · Presentes criativos · Decoração · Impressão 3D sob medida · </span>
+        <span>Peças personalizadas · Protótipos · Presentes criativos · Decoração · Impressão 3D sob medida · </span>
+      </p>
       <div className="container contato__inner">
         <div className="contato__texto revelar">
           <h2 id="contato-titulo">

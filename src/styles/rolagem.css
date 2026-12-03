@@ -1,0 +1,177 @@
+/*
+ * Animações guiadas pela rolagem (ver src/hooks/useRolagem.js).
+ * --e = entrada (0 → 1), --p = travessia (0 → 1), --s = saída do topo (0 → 1).
+ * Usam as propriedades individuais translate/scale/rotate para não conflitar
+ * com os "transform" das animações de entrada e de hover.
+ * Sem JavaScript ou com movimento reduzido, os valores padrão mostram o estado final.
+ */
+
+/* Hero: o conteúdo sobe e some enquanto a página rola */
+.hero__conteudo {
+  translate: 0 calc(var(--s, 0) * -110px);
+  opacity: calc(1 - var(--s, 0) * 1.5);
+}
+
+/* Sobretítulos: o traço rosa cresce conforme a seção entra */
+[data-rolagem] .eyebrow::before {
+  width: calc(10px + var(--e, 1) * 22px);
+}
+
+/* Diferenciais: itens sobem em cascata */
+.diferenciais__item {
+  translate: 0 calc((1 - var(--e, 1)) * (24px + var(--i, 0) * 18px));
+}
+
+/* Serviços: título vem da esquerda, cartões sobem em velocidades diferentes */
+.servicos__cabecalho {
+  translate: calc((1 - var(--e, 1)) * -90px) 0;
+}
+
+.servicos__lista > li {
+  translate: 0 calc((1 - var(--e, 1)) * (50px + var(--i, 0) * 55px));
+}
+
+/* Projetos: a seção "abre" das bordas e a galeria desliza da direita */
+.portfolio {
+  overflow-x: clip;
+  clip-path: inset(0 calc((1 - var(--e, 1)) * 4vw) round calc((1 - var(--e, 1)) * 36px));
+}
+
+.portfolio__cabecalho {
+  translate: calc((1 - var(--e, 1)) * 70px) 0;
+}
+
+.portfolio__trilho {
+  translate: calc((1 - var(--e, 1)) * 22%) 0;
+  /* folga para o sobe-e-desce dos cartões não ser cortado */
+  padding-block: 24px;
+  margin-block: -24px;
+}
+
+/* Cartões ímpares e pares em alturas que se cruzam durante a rolagem */
+.projeto:nth-child(odd) {
+  translate: 0 calc((var(--p, 0.5) - 0.5) * 36px);
+}
+
+.projeto:nth-child(even) {
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -36px);
+}
+
+/* Vídeo e depoimentos: o vídeo gira e cresce até o lugar, os depoimentos chegam pela direita */
+.video__moldura {
+  rotate: calc((1 - var(--e, 1)) * -9deg);
+  scale: calc(0.82 + var(--e, 1) * 0.18);
+  translate: 0 calc((1 - var(--e, 1)) * 70px);
+}
+
+.video__texto {
+  translate: calc((1 - var(--e, 1)) * -70px) 0;
+}
+
+.processo .depoimentos {
+  translate: calc((1 - var(--e, 1)) * 110px) 0;
+}
+
+/* Como funciona: linha de progresso e etapas que acendem em sequência */
+.etapas {
+  position: relative;
+}
+
+.etapas__linha {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.75rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--rosa), var(--rosa-destaque));
+  transform-origin: left;
+  scale: var(--e, 1) 1;
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.como-funciona .etapa.visivel {
+  opacity: clamp(0.25, calc(var(--e, 1) * 3.4 - var(--i, 0) * 0.9), 1);
+}
+
+/* Chamada final: faixa de texto que corre de lado com a rolagem */
+.contato__faixa {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  bottom: 0.6rem;
+  display: flex;
+  margin: 0;
+  white-space: nowrap;
+  font-size: clamp(2.5rem, 2rem + 3vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
+  translate: calc(var(--p, 0.5) * -40%) 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.contato__filamento {
+  rotate: calc(var(--p, 0) * 200deg);
+}
+
+.contato__inner {
+  translate: 0 calc((1 - var(--e, 1)) * 60px);
+}
+
+@media (max-width: 720px) {
+  /* No celular, textos sobem em vez de entrar pela lateral (não cortam na borda) */
+  .servicos__cabecalho,
+  .portfolio__cabecalho,
+  .video__texto,
+  .processo .depoimentos {
+    translate: 0 calc((1 - var(--e, 1)) * 45px);
+  }
+
+  .video__moldura {
+    rotate: calc((1 - var(--e, 1)) * -5deg);
+  }
+
+  .etapas__linha {
+    display: none;
+  }
+
+  .portfolio__trilho {
+    translate: calc((1 - var(--e, 1)) * 35%) 0;
+  }
+
+  .contato__faixa {
+    bottom: 0.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__conteudo,
+  .diferenciais__item,
+  .servicos__cabecalho,
+  .servicos__lista > li,
+  .portfolio__cabecalho,
+  .portfolio__trilho,
+  .projeto,
+  .video__moldura,
+  .video__texto,
+  .processo .depoimentos,
+  .contato__inner,
+  .contato__faixa {
+    translate: none;
+    rotate: none;
+    scale: none;
+  }
+
+  .portfolio {
+    clip-path: none;
+  }
+
+  .como-funciona .etapa.visivel {
+    opacity: 1;
+  }
+}

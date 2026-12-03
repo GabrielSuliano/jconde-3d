@@ -80,13 +80,16 @@ export default function Header() {
       <span className="header__progresso" aria-hidden="true" />
       <div className="container header__inner">
         <a href="#inicio" className="header__marca" onClick={fechar} aria-label={`${site.nome} — voltar ao início`}>
-          <img src={site.logo.src} alt="" width="52" height="52" className="header__logo" />
-          <span className="header__nome">
-            <span className="header__titulo">
-              JConde <span className="destaque">3D</span>
-            </span>
-            <span className="header__slogan">{site.slogan}</span>
-          </span>
+          <img
+            src={site.logo.marca}
+            srcSet={`${site.logo.marca} 160w, ${site.logo.marca2x} 320w`}
+            sizes="72px"
+            alt=""
+            width="160"
+            height="160"
+            className="header__logo"
+          />
+          <span className="header__slogan">{site.slogan}</span>
         </a>
 
         <nav id="menu-principal" className={`header__nav ${aberto ? 'header__nav--aberto' : ''}`} aria-label="Principal">
