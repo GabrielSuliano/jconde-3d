@@ -1,0 +1,116 @@
+.contato {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+  background:
+    radial-gradient(ellipse 50% 90% at 0% 100%, rgba(230, 0, 99, 0.28), transparent 70%),
+    linear-gradient(100deg, #1a0710 0%, var(--preto) 55%);
+  color: var(--branco);
+}
+
+/* Referência ao carretel de filamento do protótipo: anéis finos concêntricos */
+.contato__filamento {
+  position: absolute;
+  z-index: -1;
+  left: -260px;
+  bottom: -320px;
+  width: 640px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle,
+    rgba(255, 0, 122, 0.45) 0 1.2px,
+    rgba(120, 0, 52, 0.25) 1.2px 2.4px,
+    transparent 2.4px 6px
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 22%, #000 24%, #000 60%, transparent 72%);
+  mask-image: radial-gradient(circle, transparent 22%, #000 24%, #000 60%, transparent 72%);
+  opacity: 0.75;
+  animation: contato-girar 60s linear infinite;
+}
+
+@keyframes contato-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contato__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) auto;
+  align-items: center;
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+}
+
+.contato__texto {
+  padding-left: clamp(0rem, 10vw - 3rem, 7rem);
+  padding-right: clamp(1.5rem, 4vw, 4rem);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.contato h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
+  line-height: 1.12;
+}
+
+.contato__texto p {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.975rem;
+}
+
+.contato__acao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.contato__fone {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.contato__fone strong {
+  color: var(--branco);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .contato__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .contato__texto {
+    padding: 0;
+    border-right: 0;
+  }
+
+  .contato__acao {
+    align-items: flex-start;
+  }
+
+  .contato__filamento {
+    left: auto;
+    right: -300px;
+    bottom: -360px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contato__acao,
+  .contato__acao .btn {
+    width: 100%;
+  }
+
+  .contato__acao .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .contato__acao {
+    align-items: center;
+  }
+}

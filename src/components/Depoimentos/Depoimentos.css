@@ -1,0 +1,133 @@
+.depoimentos h2 {
+  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.2rem);
+}
+
+.depoimentos h2 .destaque {
+  display: block;
+}
+
+.depoimentos__aviso {
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.depoimentos__carrossel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  color: var(--texto);
+}
+
+.depoimentos__carrossel .btn-seta {
+  border-color: var(--cinza-borda);
+}
+
+.depoimentos__janela {
+  display: grid;
+  overflow-x: clip;
+  overflow-clip-margin: 6px;
+  min-height: 220px;
+}
+
+.depoimento {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  opacity: 0;
+  transform: translateX(24px);
+  visibility: hidden;
+  transition:
+    opacity 500ms var(--ease),
+    transform 500ms var(--ease),
+    visibility 0s linear 500ms;
+}
+
+.depoimento--ativo {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 600ms var(--ease) 80ms,
+    transform 600ms var(--ease) 80ms;
+}
+
+.depoimento__aspas {
+  color: var(--rosa);
+  transform: rotate(180deg);
+}
+
+.depoimento blockquote {
+  margin: 0.75rem 0 0;
+}
+
+.depoimento blockquote p {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--texto);
+}
+
+.depoimento__estrelas {
+  display: flex;
+  gap: 0.2rem;
+  margin-top: 1rem;
+  color: var(--rosa);
+}
+
+.depoimento figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  color: var(--texto-suave);
+}
+
+.depoimento figcaption strong {
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.depoimento__selo {
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--raio-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--rosa-suave);
+  color: var(--rosa-escuro);
+}
+
+.depoimentos__indicadores {
+  margin-top: 1rem;
+  color: var(--texto);
+}
+
+@media (max-width: 520px) {
+  .depoimentos__carrossel {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .depoimentos__janela {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .depoimentos__carrossel .btn-seta {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .depoimentos__carrossel .btn-seta:last-child {
+    justify-self: end;
+  }
+
+  .depoimento {
+    padding-inline: 0;
+  }
+}
