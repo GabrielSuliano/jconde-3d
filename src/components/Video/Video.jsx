@@ -27,7 +27,7 @@ export default function Video({ compacto = false }) {
         <p>{video.texto}</p>
       </div>
 
-      <div className="video__moldura revelar" style={{ '--proporcao': video.proporcao, '--atraso': '120ms' }}>
+      <div className="video__moldura revelar revelar--escala" style={{ '--proporcao': video.proporcao, '--atraso': '120ms' }}>
         {!ativo ? (
           <button type="button" className="video__capa" onClick={iniciar}>
             <img src={video.capa} alt="" loading="lazy" decoding="async" width="478" height="850" />

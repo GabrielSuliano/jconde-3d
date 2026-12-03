@@ -76,7 +76,7 @@ export default function Depoimentos() {
               </blockquote>
               <div className="depoimento__estrelas" role="img" aria-label={`Avaliação: ${d.nota} de 5 estrelas`}>
                 {Array.from({ length: 5 }, (_, k) => (
-                  <Star key={k} size={18} fill={k < d.nota ? 'currentColor' : 'none'} strokeWidth={1.5} aria-hidden="true" />
+                  <Star key={k} style={{ '--k': k }} size={18} fill={k < d.nota ? 'currentColor' : 'none'} strokeWidth={1.5} aria-hidden="true" />
                 ))}
               </div>
               <figcaption>

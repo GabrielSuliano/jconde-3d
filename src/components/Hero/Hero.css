@@ -19,6 +19,63 @@
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent 0%, #000 30%), linear-gradient(to top, transparent 0%, #000 22%);
   mask-composite: intersect;
+  transform: translate3d(0, var(--parallax, 0px), 0);
+  will-change: transform;
+}
+
+/* Revelação "camada por camada", como uma impressão 3D */
+.hero__impressao {
+  width: 100%;
+  height: 100%;
+  animation: hero-impressao 2.4s steps(22, end) 0.15s both;
+}
+
+.hero__camada {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--rosa-destaque);
+  box-shadow:
+    0 0 12px 2px rgba(255, 0, 122, 0.75),
+    0 0 40px 6px rgba(255, 0, 122, 0.35);
+  opacity: 0;
+  animation:
+    hero-camada-subir 2.4s steps(22, end) 0.15s both,
+    hero-camada-luz 2.8s ease 0.15s both;
+  pointer-events: none;
+}
+
+@keyframes hero-impressao {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-camada-subir {
+  from {
+    bottom: 0%;
+  }
+  to {
+    bottom: 100%;
+  }
+}
+
+@keyframes hero-camada-luz {
+  0% {
+    opacity: 0;
+  }
+  6%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .hero__midia img {
@@ -26,7 +83,7 @@
   height: 100%;
   object-fit: cover;
   object-position: 60% 45%;
-  animation: hero-imagem 2.4s var(--ease) both;
+  animation: hero-imagem 3.2s var(--ease) both;
 }
 
 .hero__brilho {
@@ -59,8 +116,77 @@
   letter-spacing: -0.045em;
 }
 
-.hero__titulo span {
+.hero__linha {
   display: block;
+}
+
+/* Cada palavra sobe de dentro de uma máscara */
+.hero__palavra {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  vertical-align: top;
+}
+
+.hero__palavra > span {
+  display: inline-block;
+  animation: hero-palavra 1s var(--ease) both;
+  animation-delay: calc(var(--d) + 250ms);
+}
+
+@keyframes hero-palavra {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* Indicador de rolagem */
+.hero__rolar {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 56px;
+}
+
+.hero__rolar span {
+  position: relative;
+  width: 24px;
+  height: 38px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+}
+
+.hero__rolar span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--rosa-destaque);
+  animation: hero-rolar 1.8s ease-in-out infinite;
+}
+
+@keyframes hero-rolar {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
 }
 
 .hero__texto {
@@ -90,8 +216,7 @@
 
 @keyframes hero-imagem {
   from {
-    opacity: 0;
-    transform: scale(1.08);
+    transform: scale(1.12);
   }
 }
 
@@ -158,6 +283,10 @@
 
   .hero__titulo {
     margin-top: 1rem;
+  }
+
+  .hero__rolar {
+    display: none;
   }
 
   .hero__texto {

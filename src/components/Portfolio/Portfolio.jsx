@@ -94,7 +94,13 @@ export default function Portfolio() {
           tabIndex={-1}
         >
           {projetos.map((p, i) => (
-            <li key={p.slug} className="projeto" aria-roledescription="slide" aria-label={`${i + 1} de ${projetos.length}`}>
+            <li
+              key={p.slug}
+              className="projeto"
+              style={{ '--i': Math.min(i, 6) }}
+              aria-roledescription="slide"
+              aria-label={`${i + 1} de ${projetos.length}`}
+            >
               <button type="button" className="projeto__imagem" onClick={() => abrir(i)}>
                 <img
                   src={p.miniatura}

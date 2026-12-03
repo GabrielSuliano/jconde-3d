@@ -56,6 +56,23 @@
   color: var(--rosa);
 }
 
+.etapa.visivel .etapa__numero {
+  animation: etapa-numero 700ms var(--ease) both;
+  animation-delay: calc(var(--atraso, 0ms) + 150ms);
+}
+
+@keyframes etapa-numero {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 .etapa h3 {
   margin-top: 0.85rem;
   font-size: var(--fs-h3);
@@ -133,6 +150,13 @@
     bottom: -1.5rem;
     width: 2px;
     background: linear-gradient(var(--rosa), rgba(230, 0, 99, 0.15));
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 900ms var(--ease) calc(var(--atraso, 0ms) + 400ms);
+  }
+
+  .etapa.visivel:not(:last-child)::before {
+    transform: none;
   }
 
   .etapa__icone {

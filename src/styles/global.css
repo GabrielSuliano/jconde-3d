@@ -319,6 +319,76 @@ ul {
   transform: none;
 }
 
+/* Títulos de seção sobem de dentro de uma máscara */
+.revelar h2 {
+  clip-path: inset(0 -5% 100% -5%);
+  transform: translateY(0.6em);
+  transition:
+    clip-path 900ms var(--ease) calc(var(--atraso, 0ms) + 120ms),
+    transform 900ms var(--ease) calc(var(--atraso, 0ms) + 120ms);
+}
+
+.revelar.visivel h2 {
+  clip-path: inset(-10% -5% -20% -5%);
+  transform: none;
+}
+
+/* Variações de entrada */
+.revelar--escala {
+  transform: translateY(24px) scale(0.94);
+}
+
+.revelar--lado {
+  transform: translateX(-32px);
+}
+
+/* Ícones "desenhados" pelo traço ao entrar na tela */
+.revelar .desenhar :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  transition: stroke-dashoffset 1.8s var(--ease) calc(var(--atraso, 0ms) + 250ms);
+}
+
+.revelar.visivel .desenhar :is(path, circle, rect, line, polyline, polygon, ellipse) {
+  stroke-dashoffset: 0;
+}
+
+/* Reflexo que atravessa o botão */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 800ms var(--ease);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+.btn--brilho::after {
+  animation: btn-brilho 5s ease-in-out 3s infinite;
+}
+
+@keyframes btn-brilho {
+  0%,
+  78% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -333,8 +403,14 @@ ul {
     transition-delay: 0ms !important;
   }
 
-  .revelar {
+  .revelar,
+  .revelar h2 {
     opacity: 1;
     transform: none;
+    clip-path: none;
+  }
+
+  .revelar .desenhar :is(path, circle, rect, line, polyline, polygon, ellipse) {
+    stroke-dashoffset: 0;
   }
 }

@@ -76,6 +76,29 @@
   color: var(--rosa);
 }
 
+.depoimento--ativo .depoimento__estrelas svg {
+  animation: estrela 600ms var(--ease) both;
+  animation-delay: calc(350ms + var(--k) * 90ms);
+}
+
+@keyframes estrela {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-40deg);
+  }
+}
+
+.depoimento--ativo .depoimento__aspas {
+  animation: aspas 700ms var(--ease) both;
+}
+
+@keyframes aspas {
+  from {
+    opacity: 0;
+    transform: rotate(180deg) translateY(12px);
+  }
+}
+
 .depoimento figcaption {
   display: flex;
   flex-wrap: wrap;

@@ -51,6 +51,33 @@
   min-width: 0;
 }
 
+/* Cartões entram em sequência quando a galeria aparece */
+.portfolio__janela.revelar {
+  opacity: 1;
+  transform: none;
+}
+
+.portfolio__janela .projeto {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition:
+    opacity 800ms var(--ease),
+    transform 800ms var(--ease);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+.portfolio__janela.visivel .projeto {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio__janela .projeto {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .projeto__imagem {
   position: relative;
   display: block;

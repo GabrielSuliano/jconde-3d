@@ -8,14 +8,33 @@ export default function Header() {
   const [rolado, setRolado] = useState(false)
   const [aberto, setAberto] = useState(false)
   const [ativo, setAtivo] = useState('inicio')
+  const [escondido, setEscondido] = useState(false)
   const botaoMenu = useRef(null)
+  const cabecalho = useRef(null)
 
-  // Fundo sólido após sair do topo
+  // Fundo sólido após o topo, barra de progresso e ocultação ao rolar para baixo
   useEffect(() => {
-    const aoRolar = () => setRolado(window.scrollY > 24)
+    let ultimoY = window.scrollY
+    let quadro = 0
+    const aoRolar = () => {
+      cancelAnimationFrame(quadro)
+      quadro = requestAnimationFrame(() => {
+        const y = window.scrollY
+        const total = document.documentElement.scrollHeight - window.innerHeight
+        cabecalho.current?.style.setProperty('--progresso', total > 0 ? (y / total).toFixed(4) : 0)
+        setRolado(y > 24)
+        if (Math.abs(y - ultimoY) > 6) {
+          setEscondido(y > ultimoY && y > 480)
+          ultimoY = y
+        }
+      })
+    }
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
-    return () => window.removeEventListener('scroll', aoRolar)
+    return () => {
+      window.removeEventListener('scroll', aoRolar)
+      cancelAnimationFrame(quadro)
+    }
   }, [])
 
   // Destaca o link da seção visível
@@ -53,7 +72,12 @@ export default function Header() {
   const fechar = () => setAberto(false)
 
   return (
-    <header className={`header ${rolado || aberto ? 'header--solido' : ''}`}>
+    <header
+      ref={cabecalho}
+      className={`header ${rolado || aberto ? 'header--solido' : ''} ${escondido && !aberto ? 'header--escondido' : ''}`}
+      onFocus={() => setEscondido(false)}
+    >
+      <span className="header__progresso" aria-hidden="true" />
       <div className="container header__inner">
         <a href="#inicio" className="header__marca" onClick={fechar} aria-label={`${site.nome} — voltar ao início`}>
           <img src={site.logo.src} alt="" width="52" height="52" className="header__logo" />

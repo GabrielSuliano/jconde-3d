@@ -23,9 +23,9 @@ export default function Servicos() {
 
         <ul className="servicos__lista">
           {servicos.map((s, i) => (
-            <li key={s.id} className="revelar" style={atraso(i)}>
+            <li key={s.id} className="revelar revelar--escala" style={atraso(i, 110)}>
               <article className="servico">
-                <Icone nome={s.icone} size={40} strokeWidth={1.5} className="servico__icone" />
+                <Icone nome={s.icone} size={40} strokeWidth={1.5} className="servico__icone desenhar" />
                 <h3>{s.titulo}</h3>
                 <p>{s.descricao}</p>
                 <a

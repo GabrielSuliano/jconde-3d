@@ -19,7 +19,7 @@ export default function ComoFunciona() {
                 <span className="etapa__numero" aria-hidden="true">
                   {i + 1}
                 </span>
-                <Icone nome={e.icone} size={30} strokeWidth={1.6} className="etapa__icone" />
+                <Icone nome={e.icone} size={30} strokeWidth={1.6} className="etapa__icone desenhar" />
               </div>
               <h3>
                 <span className="sr-only">Etapa {i + 1}: </span>
