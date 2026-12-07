@@ -1,7 +1,9 @@
-# JConde 3D — Landing page
+# JConde 3D
 
-Site institucional de página única da **JConde 3D**, especializada em impressão 3D personalizada.
-Desenvolvido pela Plantel Labs com React + Vite, hospedado na Vercel.
+Site da JConde 3D, com apresentação dos serviços, galeria de peças e contato para orçamento.
+Desenvolvido pela Plantel Labs com React e Vite.
+
+[Acessar o site](https://jconde-3d.vercel.app/)
 
 ## Executar localmente
 
